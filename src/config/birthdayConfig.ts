@@ -61,7 +61,9 @@ ekbat eyaad raakh na.. na jane kiu ,, tumse ek alag taraka apnapan mehsoos hotah
 
 or akhribaat...
 
-tumhe kabhi khona nehi chata...🤍 rab tumhe haamesa khus rahe!..`;
+Tumhe kabhi khona nehi chahta 🤍
+
+Rab tumhe hamesha khush rakhe.. tumhare saare gunahon ko maaf farmaye.. aur tumhe hamesha Deen par qayam rehne ki taufeeq ata farmaye.`;
 
 /**
  * ============================================================================

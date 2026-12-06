@@ -112,13 +112,13 @@ test('extinguishSmallCandleAt extinguishes only one candle per heart in any orde
   assert.equal(areAllSmallCandlesExtinguished(state), true);
 });
 
-test('secretStoryPlaceholder preserves exact Hinglish message paragraphs and highlights', () => {
+test('secretStoryPlaceholder preserves exact Hinglish message paragraphs and new ending', () => {
   const parts = secretStoryPlaceholder
     .split(/\n\s*\n/)
     .map((p) => p.trim())
     .filter(Boolean);
 
-  assert.equal(parts.length, 5);
+  assert.equal(parts.length, 6);
   assert.equal(
     parts[0],
     'Asal me Massage Bohaat bara ho geya tha ... esiliye add nehi kiyaa.. or mere pass uthna time bhi nehi tha...'
@@ -129,9 +129,14 @@ test('secretStoryPlaceholder preserves exact Hinglish message paragraphs and hig
   );
   assert.equal(parts[2], '--something speacial!');
   assert.equal(parts[3], 'or akhribaat...');
+  assert.equal(parts[4], 'Tumhe kabhi khona nehi chahta 🤍');
   assert.equal(
-    parts[4],
-    'tumhe kabhi khona nehi chata...🤍 rab tumhe haamesa khus rahe!..'
+    parts[5],
+    'Rab tumhe hamesha khush rakhe.. tumhare saare gunahon ko maaf farmaye.. aur tumhe hamesha Deen par qayam rehne ki taufeeq ata farmaye.'
+  );
+  assert.equal(
+    secretStoryPlaceholder.includes('tumhe kabhi khona nehi chata'),
+    false
   );
   assert.match(secretLetterPassword, /^\d{2}$/);
 });

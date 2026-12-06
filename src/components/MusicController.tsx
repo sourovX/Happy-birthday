@@ -28,7 +28,9 @@ export function MusicController({
   // Check if custom MP3 asset exists (with audio content-type); otherwise use soft built-in emotional waltz loop
   useEffect(() => {
     let cancelled = false;
-    const src = backgroundMusic.startsWith('/') ? backgroundMusic : `/${backgroundMusic}`;
+    const baseUrl = import.meta.env.BASE_URL || '/';
+    const cleanPath = backgroundMusic.replace(/^\/+/, '');
+    const src = `${baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`}${cleanPath}`;
 
     const setupAudio = async () => {
       let hasValidAudioFile = false;

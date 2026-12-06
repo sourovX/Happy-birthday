@@ -138,7 +138,8 @@ export function SecretLetterScene({
               {secretParagraphs.map((line, i) => {
                 const isSpecialHighlight = line === '--something speacial!';
                 const isPreClosing = line === 'or akhribaat...';
-                const isClosing = i === secretParagraphs.length - 1;
+                const isOwnHeartLine = line === 'Tumhe kabhi khona nehi chahta 🤍';
+                const isFinalPrayer = i === secretParagraphs.length - 1;
 
                 if (isSpecialHighlight) {
                   return (
@@ -173,12 +174,24 @@ export function SecretLetterScene({
                   );
                 }
 
-                if (isClosing) {
+                if (isOwnHeartLine) {
+                  return (
+                    <p
+                      key={i}
+                      data-testid="secret-heart-line"
+                      className="pt-5 border-t border-[#e8cbd5] font-display-serif font-semibold text-[18px] sm:text-[21px] leading-[1.75] text-[#7c223f]"
+                    >
+                      {line}
+                    </p>
+                  );
+                }
+
+                if (isFinalPrayer) {
                   return (
                     <p
                       key={i}
                       data-testid="secret-closing-line"
-                      className="pt-5 border-t border-[#e8cbd5] font-display-serif font-medium text-[17.5px] sm:text-[20px] leading-[1.85] text-[#7c223f]"
+                      className="font-display-serif italic font-medium text-[17px] sm:text-[19px] leading-[1.85] text-[#6d263e] bg-[#fae9ef]/55 rounded-2xl px-4 sm:px-6 py-4"
                     >
                       {line}
                     </p>
