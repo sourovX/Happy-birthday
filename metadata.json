@@ -1,0 +1,8 @@
+{
+  "name": "ROJONI — Interactive Birthday Surprise",
+  "description": "A romantic, interactive birthday surprise website dedicated to ROJONI, featuring an interactive bow-and-arrow heart reveal, celebration typography, a blooming heart-blossom tree, and a personal birthday letter.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

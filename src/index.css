@@ -1,0 +1,692 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: "Playfair Display", Georgia, serif;
+    --font-script: "Great Vibes", "Brush Script MT", cursive;
+    --font-body: "Lora", Georgia, serif;
+
+    --bg-cream: #faf5f0;
+    --bg-blush: #efe1dc;
+    --rose-deep: #963b57;
+    --rose-mid: #b85d78;
+    --rose-soft: #dfa5b6;
+    --ink-dark: #3a2029;
+    --ink-muted: #7c5864;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    background-color: var(--bg-cream);
+    color: var(--ink-dark);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+.font-display-serif {
+  font-family: var(--font-display);
+}
+
+.font-calligraphy {
+  font-family: var(--font-script);
+}
+
+.font-letter-body {
+  font-family: var(--font-body);
+}
+
+/* Soft paper grain texture overlay */
+.paper-grain {
+  background-image: radial-gradient(rgba(120, 60, 75, 0.04) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
+/* Gentle heart pulse matching reference Scene 1 */
+@keyframes heartFloatPulse {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-6px) scale(1.03);
+  }
+}
+
+.animate-heart-pulse {
+  animation: heartFloatPulse 3.2s ease-in-out infinite;
+}
+
+/* Golden brush curve reveal in celebration screen */
+@keyframes drawCurve {
+  from {
+    stroke-dashoffset: 480;
+    opacity: 0.2;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+.animate-draw-curve {
+  stroke-dasharray: 480;
+  stroke-dashoffset: 480;
+  animation: drawCurve 1.25s cubic-bezier(0.22, 1, 0.36, 1) 0.55s forwards;
+}
+
+/* Music equalizer bars */
+@keyframes eqBar {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-eq-1 {
+  animation: eqBar 0.85s ease-in-out infinite;
+}
+.animate-eq-2 {
+  animation: eqBar 0.65s ease-in-out 0.18s infinite;
+}
+.animate-eq-3 {
+  animation: eqBar 0.95s ease-in-out 0.32s infinite;
+}
+
+/* Letter opening reveal */
+@keyframes letterUnfold {
+  0% {
+    opacity: 0;
+    transform: translateY(34px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-letter-unfold {
+  animation: letterUnfold 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Celebration typography staggered entrance */
+@keyframes celebrationReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-celebration-in {
+  animation: celebrationReveal 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-celebration-sub {
+  opacity: 0;
+  animation: celebrationReveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.25s forwards;
+}
+
+/* Sealed letter box gentle float */
+@keyframes letterBoxFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-letterbox-float {
+  animation: letterBoxFloat 3.4s ease-in-out infinite;
+}
+
+/* Reference-video elastic letter-by-letter pop entrance */
+@keyframes letterDrop {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.42);
+  }
+  62% {
+    opacity: 1;
+    transform: translateY(-5px) scale(1.1);
+  }
+  82% {
+    opacity: 1;
+    transform: translateY(2px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-letter-drop {
+  opacity: 0;
+  animation: letterDrop 0.62s cubic-bezier(0.22, 1.25, 0.36, 1) forwards;
+}
+
+/* Horizontal pill/ribbon expand matching reference video (00:03-00:05) */
+@keyframes badgeExpand {
+  0% {
+    opacity: 0;
+    transform: scaleX(0.12) scaleY(0.75);
+  }
+  65% {
+    opacity: 1;
+    transform: scaleX(1.04) scaleY(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleX(1) scaleY(1);
+  }
+}
+
+.animate-badge-expand {
+  opacity: 0;
+  transform-origin: center;
+  animation: badgeExpand 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Celebration hat/crest drop onto title corner (00:02) */
+@keyframes crestDrop {
+  0% {
+    opacity: 0;
+    transform: translateY(-34px) rotate(-22deg) scale(0.55);
+  }
+  68% {
+    opacity: 1;
+    transform: translateY(4px) rotate(14deg) scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotate(10deg) scale(1);
+  }
+}
+
+.animate-crest-drop {
+  opacity: 0;
+  animation: crestDrop 0.72s cubic-bezier(0.22, 1.25, 0.36, 1) forwards;
+}
+
+/* Smooth vertical card/message unfold matching video (00:08) */
+@keyframes cardUnfoldY {
+  0% {
+    opacity: 0;
+    transform: scaleY(0.12) translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleY(1) translateY(0);
+  }
+}
+
+.animate-card-unfold {
+  opacity: 0;
+  transform-origin: center;
+  animation: cardUnfoldY 0.68s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Smooth cinematic text line reveal for wishes, tree copy, and letter paragraphs */
+@keyframes textLineReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(2px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.animate-text-reveal {
+  opacity: 0;
+  animation: textLineReveal 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Subtle grid texture inspired by reference video backdrop */
+.soft-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(255, 250, 246, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 250, 246, 0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Soft luminous title halo pulse */
+@keyframes titleHalo {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.78;
+    transform: scale(1.05);
+  }
+}
+
+.animate-title-halo {
+  animation: titleHalo 4.2s ease-in-out infinite;
+}
+
+/* Typewriter cursor blink */
+@keyframes cursorBlink {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.animate-cursor-blink {
+  animation: cursorBlink 0.9s steps(1) infinite;
+}
+
+/* Layered Birthday Cake sequential assembly (inspired by Video 2) */
+@keyframes cakeDropIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-22px) scaleY(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scaleY(1);
+  }
+}
+
+.animate-cake-plate {
+  opacity: 0;
+  animation: cakeDropIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.05s forwards;
+}
+.animate-cake-layer-1 {
+  opacity: 0;
+  animation: cakeDropIn 0.52s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards;
+}
+.animate-cake-layer-2 {
+  opacity: 0;
+  animation: cakeDropIn 0.52s cubic-bezier(0.22, 1, 0.36, 1) 0.45s forwards;
+}
+.animate-cake-layer-3 {
+  opacity: 0;
+  animation: cakeDropIn 0.52s cubic-bezier(0.22, 1, 0.36, 1) 0.65s forwards;
+}
+.animate-cake-icing {
+  opacity: 0;
+  animation: cakeDropIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.85s forwards;
+}
+.animate-cake-candles {
+  opacity: 0;
+  animation: cakeDropIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) 1.05s forwards;
+}
+
+/* Candle flames */
+@keyframes flameSway {
+  0%,
+  100% {
+    transform: scaleY(1) skewX(0deg);
+  }
+  50% {
+    transform: scaleY(1.08) skewX(3deg);
+  }
+}
+
+@keyframes flameFlutter {
+  0%,
+  100% {
+    transform: scaleY(0.92) skewX(6deg);
+  }
+  50% {
+    transform: scaleY(1.12) skewX(-5deg);
+  }
+}
+
+@keyframes flameHaloPulse {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.96;
+    transform: scale(1.12);
+  }
+}
+
+.animate-flame-sway {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: flameSway 1.4s ease-in-out infinite;
+}
+
+.animate-flame-flutter {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: flameFlutter 0.26s ease-in-out infinite;
+}
+
+.animate-flame-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: flameHaloPulse 1.6s ease-in-out infinite;
+}
+
+/* Rising curly smoke wisps when candles blow out */
+@keyframes smokeRise {
+  0% {
+    opacity: 0;
+    stroke-dasharray: 120;
+    stroke-dashoffset: 120;
+    transform: translateY(4px);
+  }
+  25% {
+    opacity: 0.72;
+  }
+  100% {
+    opacity: 0;
+    stroke-dasharray: 120;
+    stroke-dashoffset: 0;
+    transform: translateY(-24px);
+  }
+}
+
+.animate-smoke-rise {
+  animation: smokeRise 2.2s ease-out forwards;
+}
+
+/* Floating sparkle around sealed letter box */
+@keyframes sparkleFloat {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: translateY(0) scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-6px) scale(1.1);
+  }
+}
+
+.animate-sparkle-float {
+  animation: sparkleFloat 2.8s ease-in-out infinite;
+}
+
+/* Secret Cat animations & password feedback */
+@keyframes catFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.animate-cat-float {
+  animation: catFloat 3.8s ease-in-out infinite;
+}
+
+@keyframes catHeadTilt {
+  0%,
+  100% {
+    transform: rotate(-1.5deg);
+  }
+  50% {
+    transform: rotate(2deg);
+  }
+}
+
+.animate-cat-head {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: catHeadTilt 4.2s ease-in-out infinite;
+}
+
+@keyframes catTailSway {
+  0%,
+  100% {
+    transform: rotate(-7deg);
+  }
+  50% {
+    transform: rotate(10deg);
+  }
+}
+
+.animate-cat-tail {
+  transform-box: fill-box;
+  transform-origin: left bottom;
+  animation: catTailSway 2.6s ease-in-out infinite;
+}
+
+@keyframes catBlink {
+  0%,
+  44%,
+  48%,
+  94%,
+  98%,
+  100% {
+    transform: scaleY(1);
+  }
+  46%,
+  96% {
+    transform: scaleY(0.08);
+  }
+}
+
+.animate-cat-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: catBlink 5.4s ease-in-out infinite;
+}
+
+@keyframes catEarTwitch {
+  0%,
+  82%,
+  100% {
+    transform: rotate(0deg);
+  }
+  86% {
+    transform: rotate(-5deg);
+  }
+  91% {
+    transform: rotate(2deg);
+  }
+}
+
+.animate-cat-ear {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: catEarTwitch 4.8s ease-in-out infinite;
+}
+
+@keyframes inputErrorShake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-7px);
+  }
+  40% {
+    transform: translateX(7px);
+  }
+  60% {
+    transform: translateX(-5px);
+  }
+  80% {
+    transform: translateX(4px);
+  }
+}
+
+.animate-error-shake {
+  animation: inputErrorShake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+@keyframes sceneSoftEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-scene-enter {
+  animation: sceneSoftEnter 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Floating glowing love hearts around the cake */
+@keyframes floatingCakeHeart {
+  0%,
+  100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-9px) scale(1.04);
+  }
+}
+
+.animate-cake-heart {
+  animation: floatingCakeHeart 3.1s ease-in-out infinite;
+}
+
+@keyframes heartPopBurst {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  45% {
+    opacity: 0.95;
+    transform: scale(1.38);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.35) translateY(-14px);
+  }
+}
+
+.animate-heart-pop {
+  animation: heartPopBurst 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes flameExtinguish {
+  0% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  50% {
+    opacity: 0.65;
+    transform: scale(0.75, 1.15) translateY(-4px);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.15) translateY(-10px);
+  }
+}
+
+.animate-flame-extinguish {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: flameExtinguish 0.34s ease-out forwards;
+}
+
+/* Secret letter smooth bottom-to-center rise */
+@keyframes secretBackdropFade {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.animate-secret-backdrop {
+  animation: secretBackdropFade 0.45s ease-out forwards;
+}
+
+@keyframes secretLetterRiseFromBottom {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 88vh, 0) scale(0.94);
+  }
+  65% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-secret-letter-rise {
+  will-change: transform, opacity;
+  animation: secretLetterRiseFromBottom 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-heart-pulse,
+  .animate-draw-curve,
+  .animate-eq-1,
+  .animate-eq-2,
+  .animate-eq-3,
+  .animate-letter-unfold,
+  .animate-celebration-in,
+  .animate-celebration-sub,
+  .animate-letterbox-float,
+  .animate-letter-drop,
+  .animate-cursor-blink,
+  .animate-cake-plate,
+  .animate-cake-layer-1,
+  .animate-cake-layer-2,
+  .animate-cake-layer-3,
+  .animate-cake-icing,
+  .animate-cake-candles,
+  .animate-flame-sway,
+  .animate-flame-flutter,
+  .animate-flame-halo,
+  .animate-smoke-rise,
+  .animate-sparkle-float,
+  .animate-title-halo,
+  .animate-badge-expand,
+  .animate-crest-drop,
+  .animate-card-unfold,
+  .animate-text-reveal,
+  .animate-cat-float,
+  .animate-cat-head,
+  .animate-cat-tail,
+  .animate-cat-blink,
+  .animate-cat-ear,
+  .animate-error-shake,
+  .animate-scene-enter,
+  .animate-cake-heart,
+  .animate-heart-pop,
+  .animate-flame-extinguish,
+  .animate-secret-backdrop,
+  .animate-secret-letter-rise {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}
